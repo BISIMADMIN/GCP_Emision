@@ -80,6 +80,11 @@ view: tbl_fact_emision {
     sql: ${TABLE}.PK_POLIZA ;;
   }
 
+  dimension: pk_endoso {
+    type: string
+    sql: ${TABLE}.PK_ENDOSO ;;
+  }
+
   dimension: tipo_cambio_emision {
     type: number
     sql: ${TABLE}.TIPO_CAMBIO_EMISION ;;
@@ -98,6 +103,11 @@ view: tbl_fact_emision {
   dimension: renovada_por {
     type: string
     sql: ${TABLE}.RENOVADA_POR ;;
+  }
+
+  dimension: tipo_campo {
+    type: string
+    sql: ${TABLE}.TIPO_CAMPO ;;
   }
 
   dimension: bit_prima_emitida {
@@ -173,6 +183,24 @@ view: tbl_fact_emision {
     sql: ${TABLE}.IMP_DERECHO_POLIZA_ME ;;
   }
 
+  dimension: prima_neta_pesos {
+    type: number
+    value_format_name: usd
+    sql: ${TABLE}.PRIMA_NETA_PESOS ;;
+  }
+
+  dimension: prima_total_pesos {
+    type: number
+    value_format_name: usd
+    sql: ${TABLE}.PRIMA_TOTAL_PESOS ;;
+  }
+
+  dimension: prima_emitida_pesos {
+    type: number
+    value_format_name: usd
+    sql: ${TABLE}.PRIMA_EMITIDA_PESOS ;;
+  }
+
   # ==========================================
   # 5. MÉTRICAS BASE Y CONSOLIDADAS
   # ==========================================
@@ -212,12 +240,32 @@ view: tbl_fact_emision {
     sql: COALESCE(${imp_prima_total_mn}, 0) ;;
   }
 
+  measure: total_prima_neta_pesos {
+    type: sum
+    value_format_name: usd
+    label: "Total Prima Neta Pesos"
+    sql: COALESCE(${prima_neta_pesos}, 0) ;;
+  }
+
+  measure: total_prima_total_pesos {
+    type: sum
+    value_format_name: usd
+    label: "Total Prima Total Pesos"
+    sql: COALESCE(${prima_total_pesos}, 0) ;;
+  }
+
+  measure: total_prima_emitida_pesos {
+    type: sum
+    value_format_name: usd
+    label: "Total Prima Emitida Pesos"
+    sql: COALESCE(${prima_emitida_pesos}, 0) ;;
+  }
+
   # ==========================================
   # 6. MÉTRICAS DE TABLERO
   # ==========================================
 
-# 1. Suma de Prima Total MN para 2025
-
+  # 1. Suma de Prima Total MN para 2025
   measure: prima_total_mn_2025 {
     label: "Prima Total MN 2025"
     type: sum
@@ -279,6 +327,6 @@ view: tbl_fact_emision {
     description: "Muestra el mes actual. Si aún no hay datos cargados ($0), muestra automáticamente el mes anterior."
     type: number
     value_format_name: usd_0
-    sql: COALESCE(NULLIF(${prima_neta_mes_actual_estricto}, 0),${prima_neta_mes_anterior}) ;;
+    sql: COALESCE(NULLIF(${prima_neta_mes_actual_estricto}, 0), ${prima_neta_mes_anterior}) ;;
   }
 }
