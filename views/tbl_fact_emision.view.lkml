@@ -270,7 +270,7 @@ view: tbl_fact_emision {
     label: "Prima Total MN 2025"
     type: sum
     value_format_name: usd
-    sql: CASE WHEN EXTRACT(YEAR FROM ${fch_particion_raw}) = 2025 THEN COALESCE(${imp_prima_total_mn}, 0) ELSE 0 END ;;
+    sql: CASE WHEN EXTRACT(YEAR FROM ${fch_particion_raw}) = 2025 THEN COALESCE(${prima_neta_pesos}, 0) ELSE 0 END ;;
   }
 
   # 2. Suma de Prima Total MN para 2026
@@ -278,8 +278,25 @@ view: tbl_fact_emision {
     label: "Prima Total MN 2026"
     type: sum
     value_format_name: usd
+    sql: CASE WHEN EXTRACT(YEAR FROM ${fch_particion_raw}) = 2026 THEN COALESCE(${prima_neta_pesos}, 0) ELSE 0 END ;;
+  }
+
+# 1. Suma de Prima Total MN para 2025
+  measure: prima_total_neta_2025 {
+    label: "Prima Total Neta 2025"
+    type: sum
+    value_format_name: usd
+    sql: CASE WHEN EXTRACT(YEAR FROM ${fch_particion_raw}) = 2025 THEN COALESCE(${imp_prima_total_mn}, 0) ELSE 0 END ;;
+  }
+
+  # 2. Suma de Prima Total MN para 2026
+  measure: prima_total_neta_2026 {
+    label: "Prima Total Neta 2026"
+    type: sum
+    value_format_name: usd
     sql: CASE WHEN EXTRACT(YEAR FROM ${fch_particion_raw}) = 2026 THEN COALESCE(${imp_prima_total_mn}, 0) ELSE 0 END ;;
   }
+
 
   # 3. Métrica del Medidor (Crecimiento YoY)
   measure: pct_resultado_total_mn {
